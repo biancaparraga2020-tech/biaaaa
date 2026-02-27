@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖</title>
+
+<style>
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9ecf, #ffc3e6);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.caixa {
+  font-size: 90px;
+  position: relative;
+}
+
+.coracao {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 80px;
+  animation: pular 1s infinite alternate ease-in-out;
+  cursor: pointer;
+}
+
+.texto {
+  position: absolute;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  color: white;
+  font-weight: bold;
+}
+
+@keyframes pular {
+  from { top: -20px; }
+  to { top: -130px; }
+}
+
+@keyframes glitterExplode {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0;
+  }
+}
+
+.glitter {
+  position: fixed;
+  font-size: 20px;
+  pointer-events: none;
+  animation: glitterExplode 1.2s ease-out forwards;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="caixa">
+  🎁
+  <div class="coracao" onclick="explodir()">
+    ❤️
+    <div class="texto">gostoso</div>
+  </div>
+</div>
+
+<script>
+
+function explodir() {
+  for (let i = 0; i < 40; i++) {
+    let brilho = document.createElement("div");
+    brilho.className = "glitter";
+    brilho.innerHTML = "✨";
+
+    brilho.style.left = window.innerWidth / 2 + "px";
+    brilho.style.top = window.innerHeight / 2 + "px";
+
+    let x = (Math.random() - 0.5) * 600 + "px";
+    let y = (Math.random() - 0.5) * 600 + "px";
+
+    brilho.style.setProperty('--x', x);
+    brilho.style.setProperty('--y', y);
+
+    document.body.appendChild(brilho);
+
+    setTimeout(() => {
+      brilho.remove();
+    }, 1200);
+  }
+}
+
+</script>
+
+</body>
+</html>
